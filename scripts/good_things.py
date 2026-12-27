@@ -86,3 +86,23 @@ def read_batch(root, *, candidates=False):
             raise ValueError(f'{name}: expected one line reading "{STATUS}{status}"')
     # Keep candidate batches larger than a week out of every deployable package.
     return raw if len(items) <= MAX_ITEMS else None
+
+
+def validate_feed(raw, today=None):
+    """Check the live projection against the same dates and URL-derived IDs as the reader."""
+    from datetime import datetime, timezone, timedelta
+    from hashlib import sha256
+
+    today = today or datetime.now(timezone.utc).date()
+    items = validate(raw)
+    value = json.loads(raw)
+    if not value['enabled'] and items:
+        raise ValueError(f'{FILE}: disabled service returned stories')
+    if raw != (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode():
+        raise ValueError(f'{FILE}: noncanonical response')
+    for row in items:
+        day = date.fromisoformat(row['date'])
+        if not today - timedelta(days=1) <= day <= today + timedelta(days=5) or day < date(2027, 1, 8):
+            raise ValueError(f'{FILE}: outside the current window')
+        if row['id'] != 'gt-' + sha256(row['url'].encode()).hexdigest()[:24]:
+            raise ValueError(f'{FILE}: incorrect source identity')

@@ -97,13 +97,11 @@ Follow [the website analytics boundary](../../docs/usage.md). Only the canonical
 
 ## One good thing
 
-Follow the [verdict and recovery steps](../../docs/firebase-hosting.md#required-verdict-for-weekly-bot-updates). A runtime bot PR changes only the JSON and one batch line in each website skill file. Keep the switch independent of item updates. Check Firebase origin bytes, JSON type and no-store policy on publication.
-
-Good things batch: empty
+Keep [the archived batch](../../site/good-things.json) out of Hosting. Route the exact JSON path to the public read-only service. Verify its feed marker, cache headers, calendar range and URL-derived identifiers. Use the [route runbook](../../docs/firebase-hosting.md#one-good-thing) before promoting or reverting. Keep the old bot disabled.
 
 Library batch: 6 / 171 / 11
 
-Keep the [daily file](../../site/good-things.json) independent of the website preview. Include no account data, interests selected by readers, private writing or tracking parameters. Check the [publishing and emergency instructions](../../docs/firebase-hosting.md#one-good-thing) before changing the switch. Only a human may change `enabled`. The bot replaces items and the single batch line here and in [continuation](continuation.md). Leave both lines identical. Review the app guide and privacy section when the Android release changes.
+Good things batch: empty
 
 ## Change the preview
 

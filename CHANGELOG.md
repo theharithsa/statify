@@ -1,5 +1,9 @@
 # Statify website changelog
 
+## Unreleased
+
+- [Issue 84](https://github.com/theharithsa/statify/issues/84) keeps the morning story URL stable and verifies its live dates, response headers and story identifiers.
+
 ## 0.9.6 · 26 December 2026
 
 - [Issue #82](https://github.com/theharithsa/statify/issues/82) removes the clipped Android clock and battery strip from the website gallery, enlarged screenshots and Saved previews. The app headers and the original files are unchanged.

@@ -26,6 +26,8 @@ def request(host, path, *, post=False):
             connection.request('GET', path)
         response = connection.getresponse()
         if path == '/' + good_things.FILE:
+            if response.getheader('X-Statify-Feed') != '1':
+                raise ValueError(f'{path} was not served by the story service.')
             mime = response.getheader('Content-Type', '').split(';', 1)[0].strip().lower()
             cache = response.getheader('Cache-Control', '').lower().split(',')
             if mime != 'application/json' or 'no-store' not in (value.strip() for value in cache):
@@ -55,8 +57,9 @@ def verify_pages(host, revision):
 
     path = '/' + good_things.FILE
     status, body = request(host, path)
-    if status != 200 or body != good_things.read_batch(ROOT):
-        raise ValueError(f'{path} returned {status}. Expected the exact checked file.')
+    if status != 200:
+        raise ValueError(f'{path} returned {status}.')
+    good_things.validate_feed(body)
 
 
     for asset in (reading_library.FILE, 'usage.js', 'measure.html', 'measure.js'):
