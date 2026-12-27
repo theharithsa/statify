@@ -39,8 +39,10 @@ class FirebaseHostingTests(unittest.TestCase):
         self.assertEqual(hosting['site'], 'statify-meet')
         self.assertEqual(hosting['public'], 'dist/public-docs')
         self.assertEqual(hosting['rewrites'][0],
+                         {'source': '/good-things.json', 'run': {'serviceId': 'morningstories', 'region': 'us-central1'}})
+        self.assertEqual(hosting['rewrites'][1],
                          {'source': '/motion-studio', 'destination': '/motion-studio.html'})
-        self.assertEqual(hosting['rewrites'][1:], [
+        self.assertEqual(hosting['rewrites'][2:], [
             {'source': '/api/' + name, 'run': {'serviceId': name.lower(), 'region': 'us-central1'}}
             for name in smoke.CALLABLES
         ])
@@ -109,11 +111,7 @@ class FirebaseHostingTests(unittest.TestCase):
             recovery = (output / '404.html').read_text(encoding='utf-8')
             self.assertIn('href="/docs/product.html"', recovery)
             self.assertNotIn('href="/statify/', recovery)
-            source = (ROOT / 'site/good-things.json').read_bytes()
-            expected = [output / 'good-things.json'] if len(json.loads(source)['items']) <= 7 else []
-            self.assertCountEqual(list(output.rglob('*.json')), [*expected, output / 'library.json'])
-            if expected:
-                self.assertEqual(expected[0].read_bytes(), source)
+            self.assertCountEqual(list(output.rglob('*.json')), [output / 'library.json'])
             for pattern in ('*.md', '.*', '*.key', '*.pem'):
                 self.assertFalse(list(output.rglob(pattern)), pattern)
 

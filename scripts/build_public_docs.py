@@ -264,9 +264,8 @@ def build(root, output, hosting=False, publish_for=None):
     output = output.resolve()
     with tempfile.TemporaryDirectory(prefix='app-launchpad-docs-') as scratch:
         staged = Path(scratch).resolve()
-        batch = good_things.read_batch(root, candidates=os.getenv('GITHUB_EVENT_NAME') == 'pull_request')
-        if hosting and batch is not None:
-            (staged / good_things.FILE).write_bytes(batch)
+        # A file at this path would shadow the reviewed service, including withdrawals.
+        good_things.read_batch(root, candidates=os.getenv('GITHUB_EVENT_NAME') == 'pull_request')
         for asset in ('landing.css', 'guides.css', 'usage.js', 'statify.js', 'orbit.js', 'flight.js',
                       'journey.css', 'journey.js', 'letter-release.js', 'motion-studio.js', 'motion-studio.css'):
             source = root / 'site' / asset

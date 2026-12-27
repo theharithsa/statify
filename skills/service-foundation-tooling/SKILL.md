@@ -92,3 +92,7 @@ Build [Motion Studio](../../site/motion-studio.html) from the dedicated template
 ## Landing page assets
 
 Keep `journey.css` and `journey.js` in the [static allowlist](../../scripts/build_public_docs.py). Load them only for the homepage. The primary navigation uses the clean Studio path on Hosting and the directory index on Pages. Check both builds, the guide and recovery shells, all six section IDs and the three matching print sizes in [public site tests](../../tests/test_public_docs.py). Never ship browser recordings or the source study through the site package.
+
+## Daily story route
+
+Run [the Hosting tests](../../tests/test_good_things_hosting.py) whenever the build or smoke test changes. The static builder validates the archived batch but must omit it in both targets. For a live response check the service marker, canonical bytes, no-store, the seven-day UTC window and article identifiers before accepting the release.

@@ -1,3 +1,7 @@
+## [Morning service](https://github.com/theharithsa/statify/issues/84)
+
+Base 7eb566a. The endpoint stays at /good-things.json. Check the upstream service before merging and verify that no static file shadows it. Maintain the disabled archive for rollback.
+
 ## Phone preview framing · 0.9.6 · 26 December 2026
 
 [Issue #82](https://github.com/theharithsa/statify/issues/82) follows [website 0.9.5](https://github.com/theharithsa/statify/commit/5466bf1be4e19a43240499202838715624a1916c). The Android originals remain intact. The gallery, both Saved views and the viewer omit the top system strip. See the [preview checks](../../docs/preview-checks.md#phone-preview-framing) for the affected sizes and regression test.

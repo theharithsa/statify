@@ -90,3 +90,7 @@ The proposed pausePresence endpoint returned 404 before website publication. The
 ## Homepage tour · #34
 
 Starting from `48528d11d918a98b6f628ffcb62d74bedfc73f1c`, the builder includes two local tour assets for the landing shell and a mount-specific Studio link in desktop navigation. The Studio, guides and recovery pages retain their own shells. Both site packages are covered by the tour isolation test in [the public docs suite](../../tests/test_public_docs.py). No change to Hosting rewrites, credentials, deployments or data access. Follow the [local review path](../../docs/preview-checks.md#homepage-tour) before promotion. The owner decides whether to merge the website PR, which would publish through the existing workflow.
+
+## [Issue 84](https://github.com/theharithsa/statify/issues/84) · Build and verify the story route
+
+Base 7eb566a. Check the built directory for a shadow file. The service can return an empty response during a supply gap. Keep the response schema exact, reject stale items and retain the independent byte checks on the public library.

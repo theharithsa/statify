@@ -122,7 +122,7 @@ class GoodThingsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'at most 12'):
             batch.validate(encode(packet(13)), candidates=True)
 
-    def test_publish_bytes_and_emergency_switch_only_on_firebase(self):
+    def test_static_files_cannot_shadow_emergency_switch(self):
         for count, enabled in ((0, False), (7, True), (7, False)):
             root = self.fixture(count, enabled)
             (root / 'site/private.json').write_bytes(b'{}')
@@ -130,8 +130,8 @@ class GoodThingsTests(unittest.TestCase):
                 build(root, root / 'live', hosting=True)
                 build(root, root / 'legacy')
             self.assertCountEqual(list((root / 'live').rglob('*.json')),
-                                  [root / 'live' / batch.FILE, root / 'live/library.json'])
-            self.assertEqual((root / 'live' / batch.FILE).read_bytes(), encode(packet(count, enabled)))
+                                  [root / 'live/library.json'])
+            self.assertFalse((root / 'live' / batch.FILE).exists())
             self.assertFalse(list((root / 'legacy').rglob('*.json')))
             for slug in ('product', 'privacy'):
                 html = (root / f'live/docs/{slug}.html').read_text(encoding='utf-8')
@@ -154,6 +154,9 @@ class GoodThingsTests(unittest.TestCase):
             response.status = 200
             response.read.return_value = encode(packet(0))
             response.getheader.side_effect = headers.get
+            with self.assertRaises(ValueError):
+                smoke.request('example.invalid', path)
+            headers['X-Statify-Feed'] = '1'
             self.assertEqual(smoke.request('example.invalid', path), (200, encode(packet(0))))
             for bad in ({}, {'Content-Type': 'text/html', 'Cache-Control': 'no-store'},
                         {'Content-Type': 'application/json', 'Cache-Control': 'no-cache'}):
@@ -175,3 +178,17 @@ class GoodThingsTests(unittest.TestCase):
             with patch.object(smoke, 'ROOT', root), patch.object(smoke, 'request', side_effect=request):
                 with self.subTest(status=status), self.assertRaisesRegex(ValueError, batch.FILE):
                     smoke.verify_pages('example.invalid', revision)
+
+    def test_live_window_and_source_id(self):
+        from datetime import date
+        from hashlib import sha256
+        data = packet(1, True)
+        row = data['items'][0]
+        row['date'] = '2027-01-08'
+        row['id'] = 'gt-' + sha256(row['url'].encode()).hexdigest()[:24]
+        batch.validate_feed(encode(data), date(2027, 1, 8))
+        with self.assertRaises(ValueError):
+            batch.validate_feed(encode(data), date(2027, 1, 11))
+        row['id'] = 'gt-' + '1' * 24
+        with self.assertRaises(ValueError):
+            batch.validate_feed(encode(data), date(2027, 1, 8))
