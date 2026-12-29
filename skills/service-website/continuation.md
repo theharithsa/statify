@@ -1,8 +1,12 @@
 ## Library version 7
 
-[Issue 86](https://github.com/theharithsa/statify/issues/86) follows 60dc822. The base history check and 125 local tests passed. Hosting verification is pending merge. Publish after the service can distinguish a hidden card from its full source.
+[Issue 86](https://github.com/theharithsa/statify/issues/86) was checked against 60dc822 and then integrated with [the recovery guide](https://github.com/theharithsa/statify/pull/89) at 204eee8. The current library history check, 125 repository tests and local Hosting build passed. Keep Hosting on hold until the deployed planners distinguish individual withdrawals from source restrictions and the operator confirms all nine verse exclusions.
 
 Keep the seven thought and four reading withdrawals in the hidden list. Preserve order, IDs and text. Raise the version for every data change. Check the hosted response and a cold Android reader before closing the issue.
+
+## [Returning to Saved](https://github.com/theharithsa/statify/issues/88)
+
+Coordinate publication with [Android #84](https://github.com/theharithsa/statify-mobile-android/issues/84). Through build 30, readers need a recovery key or another linked phone with the key. Check the updated sign-out message on the release candidate before describing automatic return as available to everyone.
 
 ## [Morning service](https://github.com/theharithsa/statify/issues/84)
 

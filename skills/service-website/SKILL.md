@@ -11,6 +11,10 @@ The repository owner `theharithsa` maintains the public site at statify.today. R
 
 Keep the seven thought and four reading withdrawals in the hidden list. Preserve order, IDs and text. Raise the version for every data change. Check the hosted response and a cold Android reader before closing the issue.
 
+## Signing back in
+
+Keep the [return guide](../../site/guides/product.html#return-to-saved) and [writing policy](../../site/guides/privacy.html#writing-backup) consistent. Use the wording in the sign-out dialog to distinguish phones that retain a protected backup key. Keep the warning for older builds, distinguish bookmarks from history, and never request a key. Verify both guides in the Hosting output before release.
+
 ## Reader guide and website controls
 
 Write help using the labels on the current Android phone. Keep version history in policy and technical records. Preserve incoming anchors and the ten shortcuts in the [guide data](../../docs/public-guides.json). Keep device linking before sign-in, recovery separate from backup and a direct path to support. Inspect the PDF and test its targets when changing the tour. Refresh its cache key when bytes change.
