@@ -7,6 +7,10 @@ description: Maintain the Statify preview, guides and approved Android design as
 
 The repository owner `theharithsa` maintains the public site at statify.today. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own release process.
 
+## Library version 7
+
+Keep the seven thought and four reading withdrawals in the hidden list. Preserve order, IDs and text. Raise the version for every data change. Check the hosted response and a cold Android reader before closing the issue.
+
 ## Reader guide and website controls
 
 Write help using the labels on the current Android phone. Keep version history in policy and technical records. Preserve incoming anchors and the ten shortcuts in the [guide data](../../docs/public-guides.json). Keep device linking before sign-in, recovery separate from backup and a direct path to support. Inspect the PDF and test its targets when changing the tour. Refresh its cache key when bytes change.
@@ -99,7 +103,7 @@ Follow [the website analytics boundary](../../docs/usage.md). Only the canonical
 
 Keep [the archived batch](../../site/good-things.json) out of Hosting. Route the exact JSON path to the public read-only service. Verify its feed marker, cache headers, calendar range and URL-derived identifiers. Use the [route runbook](../../docs/firebase-hosting.md#one-good-thing) before promoting or reverting. Keep the old bot disabled.
 
-Library batch: 6 / 171 / 11
+Library batch: 7 / 171 / 11
 
 Good things batch: empty
 
