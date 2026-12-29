@@ -1,3 +1,7 @@
+## [Returning to Saved](https://github.com/theharithsa/statify/issues/88)
+
+Coordinate publication with [Android #84](https://github.com/theharithsa/statify-mobile-android/issues/84). Through build 30, readers need a recovery key or another linked phone with the key. Check the updated sign-out message on the release candidate before describing automatic return as available to everyone.
+
 ## [Morning service](https://github.com/theharithsa/statify/issues/84)
 
 Base 7eb566a. The endpoint stays at /good-things.json. Check the upstream service before merging and verify that no static file shadows it. Maintain the disabled archive for rollback.
