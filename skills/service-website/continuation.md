@@ -1,3 +1,9 @@
+## Library version 7
+
+[Issue 86](https://github.com/theharithsa/statify/issues/86) was checked against 60dc822 and then integrated with [the recovery guide](https://github.com/theharithsa/statify/pull/89) at 204eee8. The current library history check, 125 repository tests and local Hosting build passed. Keep Hosting on hold until the deployed planners distinguish individual withdrawals from source restrictions and the operator confirms all nine verse exclusions.
+
+Keep the seven thought and four reading withdrawals in the hidden list. Preserve order, IDs and text. Raise the version for every data change. Check the hosted response and a cold Android reader before closing the issue.
+
 ## [Returning to Saved](https://github.com/theharithsa/statify/issues/88)
 
 Coordinate publication with [Android #84](https://github.com/theharithsa/statify-mobile-android/issues/84). Through build 30, readers need a recovery key or another linked phone with the key. Check the updated sign-out message on the release candidate before describing automatic return as available to everyone.
@@ -122,7 +128,7 @@ All 99 foundation tests, Ruff and diff whitespace checks passed. The local [read
 
 Good things batch: empty
 
-Library batch: 6 / 171 / 11
+Library batch: 7 / 171 / 11
 
 Reviewed from `19f423d6b7f1498ca2ef96dec9a2e60e3139443b`. The [public file](../../site/good-things.json) starts disabled. The initial opt-in download proposal for Android 0.5.0’s successor is superseded by the January policy notes above. Test Hosting and Pages separately. Keep delivery disabled through the dry run. Before activation verify the private judge, the exact deployed file, Android consent and saved copies, and the updated Play data safety declaration. Follow the [emergency procedure](../../docs/firebase-hosting.md#one-good-thing) to suspend new cards.
 

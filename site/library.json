@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "thoughts": {
     "version": 1,
     "language": "en",
@@ -3393,5 +3393,17 @@
       "id": "jan27-carpets"
     }
   ],
-  "hidden": []
+  "hidden": [
+    "thought:emotions-052",
+    "thought:emotions-014",
+    "thought:emotions-037",
+    "thought:emotions-098",
+    "thought:love-045",
+    "thought:love-051",
+    "thought:love-065",
+    "wisdom:wisdom-door",
+    "wisdom:wisdom-moon",
+    "wisdom:wisdom-pool",
+    "wisdom:wisdom-web"
+  ]
 }

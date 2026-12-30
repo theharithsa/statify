@@ -115,6 +115,23 @@ class PublicLibraryTests(unittest.TestCase):
         self.raw = library.read(ROOT)
         self.packet = library.validate(self.raw)
 
+    def test_offline_withdrawals_follow_the_published_version(self):
+        self.assertGreaterEqual(self.packet['version'], 7)
+        required = {
+            'thought:emotions-052',
+            'thought:emotions-014',
+            'thought:emotions-037',
+            'thought:emotions-098',
+            'thought:love-045',
+            'thought:love-051',
+            'thought:love-065',
+            'wisdom:wisdom-door',
+            'wisdom:wisdom-moon',
+            'wisdom:wisdom-pool',
+            'wisdom:wisdom-web',
+        }
+        self.assertTrue(required.issubset(self.packet['hidden']))
+
     def test_initial_seed_and_notification_files(self):
         if self.packet['version'] == 1:
             self.assertEqual(hashlib.sha256(self.raw).hexdigest(), library.ORIGINAL)
