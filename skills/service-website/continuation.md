@@ -1,3 +1,7 @@
+## Replacement phone guidance · issue #90
+
+Reviewed base `053db94277389eac00499ec605f59bbe37eda331`. Publish with the approved Android and backend changes. Check both anchors, password manager disclosure, conditional availability and local-only exclusions. Never collect recovery material in support.
+
 ## Library version 7
 
 [Issue 86](https://github.com/theharithsa/statify/issues/86) was checked against 60dc822 and then integrated with [the recovery guide](https://github.com/theharithsa/statify/pull/89) at 204eee8. The current library history check, 125 repository tests and local Hosting build passed. Keep Hosting on hold until the deployed planners distinguish individual withdrawals from source restrictions and the operator confirms all nine verse exclusions.

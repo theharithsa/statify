@@ -5,6 +5,11 @@ description: Maintain the Statify preview, guides and approved Android design as
 
 # Statify website
 
+## Replacement phone guidance · issue #90
+
+Keep the [guide](../../site/guides/product.html#replace-phone), [policy](../../site/guides/privacy.html#phone-transfer) and home page consistent. Preserve the QR instructions for adding a device and the fallback for people who signed out first.
+
+
 The repository owner `theharithsa` maintains the public site at statify.today. Read the [catalog](../catalog.json), [continuation](continuation.md) and [service contract](../../.agents/skills/app-launchpad/references/services.md). The [Android app](https://github.com/theharithsa/statify-mobile-android) has its own release process.
 
 ## Library version 7

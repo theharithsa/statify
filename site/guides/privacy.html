@@ -44,6 +44,12 @@
   <p>We don’t record your screen. Switching analytics off stops new usage events. It does not turn off the shared count in build 14 or later, change your reminders or clear cloud history. When you switch analytics off, you’ll see this notice.</p>
   <p><strong>“We stop recording now. A few actions already recorded may still be sent.”</strong></p>
 </section>
+<section id="phone-transfer">
+  <h2>Replacing a phone</h2>
+  <p>If your app offers <strong>Move to a new phone</strong>, you can choose it before signing out. Android asks your password manager to save a random transfer credential under a Statify label specific to your account. Choose Google Password Manager and the same Google account on both phones. Your chosen manager controls credential storage and sync. Anyone with access to both your Google sign-in and that credential could take over the move.</p>
+  <p>The old phone encrypts the writing key on the device. Firebase stores a sealed transfer, verification fingerprints, the sending device reference, the backup version and an expiry time. Statify’s servers never receive the password manager secret, readable writing key or note text. Your existing cloud saves and encrypted writing stay in your account.</p>
+  <p>A move works once for up to 30 days. Signing back in on the original phone cancels it. Using the move, changing the backup or changing the linked phones removes the pending transfer. An expired transfer can remain encrypted until cancellation, replacement or account deletion. Remove old Statify transfer entries from your password manager separately. Local history and released writing are excluded. <a href="product.html#replace-phone">How to move</a></p>
+</section>
 <section id="devices">
   <h2>Linking phones</h2>
   <p>Statify uses a random installation identifier to manage access for up to four phones on the same signed-in account. Signing out keeps your phone linked. Reinstalling can create a new identifier. Under <strong>Settings → Saved &amp; sync → Manage devices</strong> you can remove an old phone to free a place. This stops that phone from syncing. It cannot erase data already saved on the device.</p>

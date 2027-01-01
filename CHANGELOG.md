@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- [Issue 90](https://github.com/theharithsa/statify/issues/90) explains replacing a phone, transfer credentials and QR linking.
 - [Issue 84](https://github.com/theharithsa/statify/issues/84) keeps the morning story URL stable and verifies its live dates, response headers and story identifiers.
 
 ## 0.9.6 · 26 December 2026
